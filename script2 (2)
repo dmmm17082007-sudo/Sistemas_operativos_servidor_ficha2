@@ -1,0 +1,18 @@
+#!/bin/bash
+
+read -p "Indique o ficheiro: " file
+
+if [ ! -f "$file" ]; then
+    echo "Ficheiro não encontrado!"
+    exit 1
+fi
+
+echo "Linhas e palavras:"
+wc "$file"
+
+echo -e "\nPrimeiras 5 linhas:"
+head -n 5 "$file"
+
+echo -e "\nLinhas contendo 'erro':"
+grep -i "erro" "$file"
+

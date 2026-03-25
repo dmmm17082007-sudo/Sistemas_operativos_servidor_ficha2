@@ -1,0 +1,20 @@
+#!/bin/bash
+
+read -p "Indique o diretório: " dir
+
+if [ ! -d "$dir" ]; then
+    echo "Diretório não existe!"
+    exit 1
+fi
+
+cd "$dir"
+
+echo "Conteúdo do diretório:"
+ls -la
+
+mkdir -p backup
+
+mv *.txt backup 2>/dev/null
+
+echo "Ficheiros .txt movidos para backup/"
+

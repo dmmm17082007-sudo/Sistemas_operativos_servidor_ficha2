@@ -1,0 +1,8 @@
+#!/bin/bash
+
+read -p "Nome do ficheiro para guardar os processos: " out
+
+ps aux > "$out"
+
+echo "Processos guardados em $out"
+
